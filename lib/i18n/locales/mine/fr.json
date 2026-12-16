@@ -1,0 +1,115 @@
+{
+  "mine": {
+    "title": "Vos annonces",
+    "views": {
+      "one": "1 vue sur l'ensemble de vos annonces",
+      "other": "%{count} vues sur l'ensemble de vos annonces"
+    },
+    "noViews": "Pas encore de vues. Les nouvelles annonces apparaissent tout de suite dans la recherche.",
+    "tabs": {
+      "live": "En ligne · %{count}",
+      "notLive": "Hors ligne · %{count}"
+    },
+    "perMonth": "FCFA / mois",
+    "fcfa": "FCFA",
+    "viewCount": {
+      "one": "1 vue",
+      "other": "%{count} vues"
+    },
+    "stale": "En ligne depuis %{days} jours · toujours libre ?",
+    "more": "Plus d'actions pour %{title}",
+    "newListing": "Nouvelle annonce",
+    "untitled": "Brouillon sans titre",
+    "draftStep": "Brouillon · étape %{step} sur %{total}",
+    "pendingPublish": "Sera publiée dès votre retour en ligne",
+    "continueEditing": "Reprendre la modification",
+    "unsavedEdits": "Modifications non publiées",
+    "hiddenSection": "Masquées · %{count}",
+    "takenSection": "Louées ou vendues · %{count}",
+    "hiddenAgo": "Masquée %{when} · invisible pour les locataires",
+    "hiddenNoDate": "Masquée · invisible pour les locataires",
+    "takenAgo": "Marquée prise %{when}",
+    "takenNoDate": "Marquée comme prise",
+    "showAgain": "Réafficher",
+    "relist": "Remettre en ligne",
+    "emptyLive": {
+      "title": "Rien en ligne pour l'instant",
+      "body": "Publiez un bien en 5 minutes environ. Les locataires vous écrivent directement sur WhatsApp."
+    },
+    "emptyNotLive": {
+      "title": "Rien en attente",
+      "body": "Vos brouillons et vos annonces masquées ou prises s'affichent ici."
+    },
+    "loadError": "Impossible de charger vos annonces.",
+    "retry": "Réessayer",
+    "actionError": "Ça n'a pas marché. Vérifiez votre connexion et réessayez.",
+    "sheet": {
+      "status": {
+        "active": "En ligne",
+        "inactive": "Masquée",
+        "taken": "Prise"
+      },
+      "edit": "Modifier l'annonce",
+      "markTaken": "Marquer comme prise",
+      "markTakenSub": "Les personnes qui l'ont enregistrée seront prévenues",
+      "hide": "Masquer pour l'instant",
+      "hideSub": "Retirer de la recherche sans rien perdre",
+      "showAgain": "Réafficher",
+      "showAgainSub": "Les locataires la retrouvent dans la recherche",
+      "relist": "Remettre en ligne",
+      "relistSub": "De nouveau libre ? Remettez-la dans la recherche",
+      "delete": "Supprimer l'annonce",
+      "close": "Fermer"
+    },
+    "delete": {
+      "title": "Supprimer cette annonce ?",
+      "body": {
+        "one": "« %{title} » et sa photo seront supprimées définitivement. Si le bien vient d'être loué, marquez-le plutôt comme pris.",
+        "other": "« %{title} » et ses %{count} photos seront supprimées définitivement. Si le bien vient d'être loué, marquez-le plutôt comme pris."
+      },
+      "bodyTaken": {
+        "one": "« %{title} » et sa photo seront supprimées définitivement.",
+        "other": "« %{title} » et ses %{count} photos seront supprimées définitivement."
+      },
+      "confirm": "Supprimer l'annonce",
+      "markTaken": "Marquer plutôt comme prise",
+      "cancel": "Annuler"
+    },
+    "draftDelete": {
+      "title": "Supprimer ce brouillon ?",
+      "body": "Il n'est enregistré que sur ce téléphone : il ne pourra pas être récupéré.",
+      "confirm": "Supprimer le brouillon",
+      "cancel": "Le garder"
+    },
+    "become": {
+      "close": "Fermer",
+      "title": "Publiez sur Fakaba",
+      "lead": "Propriétaires et agents publient ici. Les locataires vous écrivent directement sur WhatsApp.",
+      "step1": "Publiez en 5 minutes environ",
+      "step1Sub": "Photos, prix et adresse. Enregistrez un brouillon à tout moment.",
+      "step2": "Obtenez un profil d'agent public",
+      "step2Sub": "Les avis et les notes renforcent la confiance avec le temps.",
+      "step3": "Ajoutez votre numéro WhatsApp",
+      "step3Sub": "Indispensable pour que les locataires vous joignent.",
+      "cta": "Devenir agent",
+      "note": "Vous pouvez toujours parcourir et enregistrer des biens comme avant.",
+      "error": "Impossible de modifier votre compte. Vérifiez votre connexion et réessayez."
+    },
+    "profile": {
+      "card": "Vos annonces",
+      "manage": "Gérer",
+      "live": {
+        "zero": "Rien en ligne pour l'instant",
+        "one": "1 en ligne",
+        "other": "%{count} en ligne"
+      },
+      "drafts": {
+        "one": "1 brouillon",
+        "other": "%{count} brouillons"
+      },
+      "listTitle": "Publier un bien",
+      "listSub": "Les locataires vous écrivent directement sur WhatsApp",
+      "listCta": "Commencer"
+    }
+  }
+}

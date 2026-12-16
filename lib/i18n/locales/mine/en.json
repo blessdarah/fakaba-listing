@@ -1,0 +1,115 @@
+{
+  "mine": {
+    "title": "Your listings",
+    "views": {
+      "one": "1 view across your listings",
+      "other": "%{count} views across your listings"
+    },
+    "noViews": "No views yet. New listings show up in search right away.",
+    "tabs": {
+      "live": "Live · %{count}",
+      "notLive": "Not live · %{count}"
+    },
+    "perMonth": "FCFA / month",
+    "fcfa": "FCFA",
+    "viewCount": {
+      "one": "1 view",
+      "other": "%{count} views"
+    },
+    "stale": "%{days} days old · still available?",
+    "more": "More actions for %{title}",
+    "newListing": "New listing",
+    "untitled": "Untitled draft",
+    "draftStep": "Draft · step %{step} of %{total}",
+    "pendingPublish": "Publishes when you're back online",
+    "continueEditing": "Continue editing",
+    "unsavedEdits": "Unsaved changes",
+    "hiddenSection": "Hidden · %{count}",
+    "takenSection": "Taken · %{count}",
+    "hiddenAgo": "Hidden %{when} · tenants can't see it",
+    "hiddenNoDate": "Hidden · tenants can't see it",
+    "takenAgo": "Taken %{when}",
+    "takenNoDate": "Marked as taken",
+    "showAgain": "Show again",
+    "relist": "Relist",
+    "emptyLive": {
+      "title": "Nothing live yet",
+      "body": "Post a place in about 5 minutes. Tenants message you straight on WhatsApp."
+    },
+    "emptyNotLive": {
+      "title": "Nothing waiting",
+      "body": "Drafts, hidden and taken listings show up here."
+    },
+    "loadError": "We couldn't load your listings.",
+    "retry": "Try again",
+    "actionError": "That didn't work. Check your connection and try again.",
+    "sheet": {
+      "status": {
+        "active": "Live",
+        "inactive": "Hidden",
+        "taken": "Taken"
+      },
+      "edit": "Edit listing",
+      "markTaken": "Mark as taken",
+      "markTakenSub": "People who saved it will be told",
+      "hide": "Hide for now",
+      "hideSub": "Unpublish without losing anything",
+      "showAgain": "Show again",
+      "showAgainSub": "Tenants can find it in search again",
+      "relist": "Relist",
+      "relistSub": "Available again? Put it back in search",
+      "delete": "Delete listing",
+      "close": "Close"
+    },
+    "delete": {
+      "title": "Delete this listing?",
+      "body": {
+        "one": "\"%{title}\" and its photo will be removed for good. If it's just rented, mark it as taken instead.",
+        "other": "\"%{title}\" and its %{count} photos will be removed for good. If it's just rented, mark it as taken instead."
+      },
+      "bodyTaken": {
+        "one": "\"%{title}\" and its photo will be removed for good.",
+        "other": "\"%{title}\" and its %{count} photos will be removed for good."
+      },
+      "confirm": "Delete listing",
+      "markTaken": "Mark as taken instead",
+      "cancel": "Cancel"
+    },
+    "draftDelete": {
+      "title": "Delete this draft?",
+      "body": "It's only saved on this phone, so it can't be brought back.",
+      "confirm": "Delete draft",
+      "cancel": "Keep it"
+    },
+    "become": {
+      "close": "Close",
+      "title": "List property on Fakaba",
+      "lead": "Owners and agents post here. Tenants message you straight on WhatsApp.",
+      "step1": "Post in about 5 minutes",
+      "step1Sub": "Photos, price and place. Save a draft any time.",
+      "step2": "Get a public agent profile",
+      "step2Sub": "Reviews and ratings build trust over time.",
+      "step3": "Add your WhatsApp number",
+      "step3Sub": "Needed so tenants can reach you.",
+      "cta": "Become an agent",
+      "note": "You can still browse and save places as usual.",
+      "error": "We couldn't switch your account. Check your connection and try again."
+    },
+    "profile": {
+      "card": "Your listings",
+      "manage": "Manage",
+      "live": {
+        "zero": "Nothing live yet",
+        "one": "1 live",
+        "other": "%{count} live"
+      },
+      "drafts": {
+        "one": "1 draft",
+        "other": "%{count} drafts"
+      },
+      "listTitle": "List a property",
+      "listSub": "Tenants message you straight on WhatsApp",
+      "listCta": "Start"
+    }
+  }
+}

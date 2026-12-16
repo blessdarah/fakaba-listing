@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, type Href } from "expo-router";
 import { useState } from "react";
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -11,6 +11,8 @@ import { useAuth } from "contexts/AuthContext";
 import { useThemePreference, type ThemePreference } from "contexts/ThemeContext";
 import { APP_VERSION, displayNameOf, formatPhone, LINKS } from "lib/account";
 import { useTranslation } from "lib/i18n/useTranslation";
+import { useDrafts } from "lib/listingDrafts";
+import { useMyListings } from "lib/query/useListings";
 import { gutter, opacity, useTheme } from "theme";
 
 const LANGUAGES = [
@@ -22,7 +24,7 @@ const THEMES: ThemePreference[] = ["system", "light", "dark"];
 /** "52 — Profile & settings" + "54 — Language" sheet. */
 export default function ProfileScreen() {
   const { t, locale, changeLocale } = useTranslation();
-  const { user, userProfile, isPasswordUser, signOut } = useAuth();
+  const { user, userProfile, isPasswordUser, isAgent, signOut } = useAuth();
   const { themePreference, setThemePreference } = useThemePreference();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -31,6 +33,16 @@ export default function ProfileScreen() {
   const isCompany = userProfile?.accountType === "company";
   const name = displayNameOf(userProfile, user?.displayName) || t("account.noName");
   const phone = formatPhone(userProfile?.phone);
+  const myListings = useMyListings(isAgent ? user?.uid ?? "" : "");
+  const drafts = useDrafts(isAgent ? user?.uid : undefined);
+  const liveCount = (myListings.data ?? []).filter((l) => l.status === "active").length;
+  const draftCount = (drafts.data ?? []).filter((d) => !d.listingId).length;
+  const listingsLine = [
+    t("mine.profile.live", { count: liveCount }),
+    draftCount ? t("mine.profile.drafts", { count: draftCount }) : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const language = LANGUAGES.find((l) => locale.startsWith(l.id)) ?? LANGUAGES[0];
 
   const confirmSignOut = () =>
@@ -77,6 +89,27 @@ export default function ProfileScreen() {
             </Text>
           </Pressable>
         </View>
+
+        {/* "52 — Profile & settings" agent card; non-agents get the way in. */}
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push((isAgent ? "/my-listings" : "/become-agent") as Href)}
+          style={({ pressed }) => [styles.agentCard, { backgroundColor: colors.brand }, pressed && { opacity: opacity.pressed }]}
+        >
+          <View style={styles.agentText}>
+            <Text variant="base" weight="semibold" color="onBrand" style={styles.agentTitle}>
+              {isAgent ? t("mine.profile.card") : t("mine.profile.listTitle")}
+            </Text>
+            <Text variant="label" color="onBrandMuted" style={styles.agentSub} numberOfLines={2}>
+              {isAgent ? (myListings.isPending ? " " : listingsLine) : t("mine.profile.listSub")}
+            </Text>
+          </View>
+          <View style={[styles.agentPill, { backgroundColor: colors.signal }]}>
+            <Text variant="sm" weight="semibold" color="#121212">
+              {isAgent ? t("mine.profile.manage") : t("mine.profile.listCta")}
+            </Text>
+          </View>
+        </Pressable>
 
         <View style={styles.groups}>
           <View>
@@ -187,6 +220,11 @@ const styles = StyleSheet.create({
   identityText: { flex: 1, gap: 2 },
   name: { fontFamily: "BricolageGrotesque_800ExtraBold", fontSize: 26, lineHeight: 32, letterSpacing: -0.78 },
   edit: { height: 36, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, justifyContent: "center" },
+  agentCard: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16, borderRadius: 20, marginBottom: 24 },
+  agentText: { flex: 1, gap: 3 },
+  agentTitle: { lineHeight: 18 },
+  agentSub: { fontFamily: "Inter_400Regular" },
+  agentPill: { height: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: "center" },
   groups: { gap: 22 },
   footer: { borderTopWidth: StyleSheet.hairlineWidth * 2 },
   signOut: { paddingVertical: 13, alignSelf: "flex-start" },

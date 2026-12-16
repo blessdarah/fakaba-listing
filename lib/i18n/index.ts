@@ -4,11 +4,16 @@ import * as Localization from "expo-localization";
 // Import translation files
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
+// Feature namespaces kept in their own files (one top-level key each).
+import listingFormEn from "./locales/listingForm/en.json";
+import listingFormFr from "./locales/listingForm/fr.json";
+import mineEn from "./locales/mine/en.json";
+import mineFr from "./locales/mine/fr.json";
 
 // Create a new I18n instance
 const i18n = new I18n({
-  en,
-  fr,
+  en: { ...en, ...listingFormEn, ...mineEn },
+  fr: { ...fr, ...listingFormFr, ...mineFr },
 });
 
 // Set the locale once at the beginning of your app

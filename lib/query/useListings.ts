@@ -9,9 +9,10 @@ import {
   uploadListingImages,
   createListing,
   updateListingStatus,
+  updateListing,
   deleteListing,
 } from '../firestore/listings';
-import { Listing } from '../types';
+import type { Listing, ListingStatus } from '../types';
 
 // Query keys for cache management
 export const listingsKeys = {
@@ -21,6 +22,7 @@ export const listingsKeys = {
   details: () => [...listingsKeys.all, 'detail'] as const,
   detail: (id: string) => [...listingsKeys.details(), id] as const,
   byUser: (userId: string) => [...listingsKeys.all, 'user', userId] as const,
+  mine: (userId: string) => [...listingsKeys.byUser(userId), 'mine'] as const,
   saved: (ids: string[]) => [...listingsKeys.all, 'saved', [...ids].sort()] as const,
 };
 
@@ -115,7 +117,9 @@ export function usePrefetchListing() {
  */
 export function useMyListings(userId: string) {
   return useQuery({
-    queryKey: listingsKeys.byUser(userId),
+    // Nested under byUser so the same invalidations refresh it, but a separate
+    // entry: useListingsByUser caches active-only listings under byUser itself.
+    queryKey: listingsKeys.mine(userId),
     queryFn: () => getMyListings(userId),
     enabled: !!userId,
     staleTime: 5 * 60 * 1000,
@@ -153,7 +157,7 @@ export function useUpdateListingStatus(userId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, status }: { id: string; status: 'active' | 'inactive' }) =>
+    mutationFn: ({ id, status }: { id: string; status: ListingStatus }) =>
       updateListingStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: listingsKeys.lists() });
@@ -174,6 +178,38 @@ export function useDeleteListing(userId: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: listingsKeys.lists() });
       queryClient.invalidateQueries({ queryKey: listingsKeys.byUser(userId) });
+    },
+  });
+}
+
+type ListingForm = Omit<Listing, 'id' | 'createdAt' | 'updatedAt' | 'owner' | 'imageUrls' | 'status'>;
+
+/**
+ * Create or edit a listing. `photos` mixes already-uploaded https URLs (kept
+ * as they are) and local file URIs (uploaded); order is preserved, first is
+ * the cover. Throws on failure so the caller can show the upload-failed /
+ * offline states.
+ */
+export function useSaveListing(userId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, formData, photos }: { id?: string; formData: ListingForm; photos: string[] }) => {
+      const local = photos.filter((p) => !/^https?:/.test(p));
+      const uploaded = local.length ? await uploadListingImages(userId, local) : [];
+      let next = 0;
+      const imageUrls = photos.map((p) => (/^https?:/.test(p) ? p : uploaded[next++]));
+      if (id) {
+        await updateListing(id, { ...formData, imageUrls });
+        return id;
+      }
+      const created = await createListing({ ...formData, imageUrls, status: 'active' });
+      return created.id;
+    },
+    onSuccess: (id) => {
+      queryClient.invalidateQueries({ queryKey: listingsKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: listingsKeys.byUser(userId) });
+      queryClient.invalidateQueries({ queryKey: listingsKeys.detail(id) });
     },
   });
 }

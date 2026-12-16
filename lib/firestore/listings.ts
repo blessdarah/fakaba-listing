@@ -10,10 +10,11 @@ import {
   where,
   limit,
   serverTimestamp,
+  increment,
 } from "firebase/firestore";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { db, storage } from "../../firebase.config.js";
-import { Listing, User } from "lib/types.js";
+import type { Listing, ListingStatus, User } from "lib/types";
 
 export const getListings = async (): Promise<Listing[]> => {
   try {
@@ -213,8 +214,10 @@ export const createListing = async (
   data: Omit<Listing, "id" | "createdAt" | "updatedAt" | "owner">
 ): Promise<Listing> => {
   try {
+    const clean = Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined));
     const docRef = await addDoc(collection(db, "properties"), {
-      ...data,
+      ...clean,
+      viewCount: 0,
       status: "active",
       isPublic: true,
       createdAt: serverTimestamp(),
@@ -234,19 +237,20 @@ export const createListing = async (
       throw new Error("Permission denied: Please sign in to create a listing.");
     }
 
-    throw new Error("Failed to create listing. Please try again.");
+    // Keep Firebase's code so callers can tell "offline" from a real failure.
+    throw Object.assign(new Error("Failed to create listing. Please try again."), { code: error?.code });
   }
 };
 
-export const updateListingStatus = async (
-  id: string,
-  status: "active" | "inactive"
-): Promise<void> => {
+/** Live, hidden or taken. Hidden/taken stamp when it happened so My listings can say "Hidden 12 days ago". */
+export const updateListingStatus = async (id: string, status: ListingStatus): Promise<void> => {
   try {
     const listingRef = doc(db, "properties", id);
     await updateDoc(listingRef, {
       status,
       isPublic: status === "active",
+      ...(status === "inactive" ? { hiddenAt: serverTimestamp() } : {}),
+      ...(status === "taken" ? { takenAt: serverTimestamp() } : {}),
       updatedAt: serverTimestamp(),
     });
   } catch (error: any) {
@@ -257,6 +261,25 @@ export const updateListingStatus = async (
     }
 
     throw new Error("Failed to update listing. Please try again.");
+  }
+};
+
+/** Edit an existing listing's fields (owner only). Status is left alone. */
+export const updateListing = async (
+  id: string,
+  data: Partial<Omit<Listing, "id" | "createdAt" | "updatedAt" | "owner" | "status" | "ownerId">>
+): Promise<void> => {
+  // Firestore rejects undefined values.
+  const clean = Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined));
+  await updateDoc(doc(db, "properties", id), { ...clean, updatedAt: serverTimestamp() });
+};
+
+/** Count a view from someone other than the owner. Best effort. */
+export const recordListingView = async (id: string): Promise<void> => {
+  try {
+    await updateDoc(doc(db, "properties", id), { viewCount: increment(1), lastViewed: serverTimestamp() });
+  } catch {
+    // Views are a nice-to-have; never surface this.
   }
 };
 

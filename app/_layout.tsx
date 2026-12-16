@@ -100,6 +100,9 @@ function RootNavigator() {
           <Stack.Screen name="service" />
           <Stack.Screen name="agents" />
           <Stack.Screen name="listing/[id]" />
+          <Stack.Screen name="listing/create" options={{ presentation: "fullScreenModal", gestureEnabled: false }} />
+          <Stack.Screen name="my-listings" />
+          <Stack.Screen name="become-agent" options={{ presentation: "modal" }} />
           <Stack.Screen
             name="listing/gallery"
             options={{ presentation: "fullScreenModal", animation: "fade", contentStyle: { backgroundColor: "#121212" } }}

@@ -1,5 +1,7 @@
 type FireStoreTimestamp = import("firebase/firestore").Timestamp;
 
+export type ListingStatus = "active" | "inactive" | "taken";
+
 export interface Listing {
   id: string;
   category: string;
@@ -15,8 +17,17 @@ export interface Listing {
   imageUrls: string[];
   features: string[];
   description: string;
-  status: string;
+  /** "active" = live, "inactive" = hidden by the owner, "taken" = let/sold. Drafts never reach Firestore (see lib/listingDrafts). */
+  status: ListingStatus | string;
   isPublic?: boolean;
+  /** Free text under the neighbourhood: "Behind Total Molyko, blue gate". */
+  landmark?: string;
+  /** When true, tenants see an area circle instead of the exact pin. */
+  approximateLocation?: boolean;
+  /** Bumped by the listing screen (rules allow anyone to update viewCount/lastViewed). */
+  viewCount?: number;
+  hiddenAt?: FireStoreTimestamp;
+  takenAt?: FireStoreTimestamp;
   bedrooms: number;
   bathrooms: number;
   size: number;

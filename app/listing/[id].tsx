@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   Extrapolation,
@@ -19,11 +19,13 @@ import { Icon } from "components/ui/Icon";
 import { IconButton } from "components/ui/IconButton";
 import { SignTag } from "components/ui/SignTag";
 import { Text } from "components/ui/Text";
+import { useAuth } from "contexts/AuthContext";
 import { dealType, formatPrice, placeLine } from "lib/format";
 import { useTranslation } from "lib/i18n/useTranslation";
 import { openAgent } from "lib/agents";
 import { areaOf, countSimilar, ownerName, priceUnit, relativeWhen, searchSimilar, shareListing } from "lib/listing";
 import { useToggleFavorite } from "lib/query/useFavorites";
+import { recordListingView } from "lib/firestore/listings";
 import { useListing, useSearchListings } from "lib/query/useListings";
 import { useReviewsByAgent } from "lib/query/useReviews";
 import type { Listing } from "lib/types";
@@ -40,6 +42,15 @@ export default function ListingDetailScreen() {
   const { colors, isDark } = useTheme();
   const { data: listing, isPending, isError, refetch } = useListing(id);
   const { toggleFavorite, isFavorited } = useToggleFavorite();
+  const { user } = useAuth();
+
+  // One view per visit from anyone but the owner; feeds the owner's My listings counts.
+  const counted = useRef(false);
+  useEffect(() => {
+    if (counted.current || !listing || !user || listing.ownerId === user.uid) return;
+    counted.current = true;
+    recordListingView(listing.id);
+  }, [listing, user]);
 
   // Past the photos, a solid header fades in so the nav stays legible.
   const solidAt = GALLERY_HEIGHT - insets.top - 60;

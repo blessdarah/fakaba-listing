@@ -1,0 +1,149 @@
+{
+  "listingForm": {
+    "back": "Back",
+    "saveDraft": "Save draft",
+    "continue": "Continue",
+    "saveError": "Couldn't save the draft on this phone. Try again.",
+    "use": "Use",
+    "close": {
+      "title": "Leave this listing?",
+      "body": "Save it as a draft to finish later, or discard your changes.",
+      "keep": "Keep editing",
+      "discard": "Discard",
+      "save": "Save draft"
+    },
+    "missing": {
+      "title": "Can't open this listing",
+      "body": "It may have been deleted, or the draft was removed from this phone."
+    },
+    "deal": {
+      "rent": "Rent",
+      "sale": "Sell",
+      "lease": "Lease"
+    },
+    "category": {
+      "Room": "Room",
+      "Apartment": "Apartment",
+      "House": "House",
+      "Commercial": "Shop / office",
+      "Land": "Land"
+    },
+    "categoryPlural": {
+      "Room": "rooms",
+      "Apartment": "apartments",
+      "House": "houses",
+      "Commercial": "shops and offices",
+      "Land": "plots"
+    },
+    "feature": {
+      "water": "Constant water",
+      "security": "24/7 security",
+      "fenced": "Fenced",
+      "parking": "Parking",
+      "furnished": "Furnished",
+      "meter": "Prepaid meter"
+    },
+    "photos": {
+      "title": "Show the place",
+      "lead": "Up to 10 photos. The first is the cover — hold a photo to make it the cover.",
+      "tip": "Shoot in daylight. Include the compound, the water point and the road.",
+      "cover": "Cover",
+      "coverLabel": "Cover photo",
+      "remove": "Remove photo",
+      "photoLabel": "Photo {{n}}",
+      "holdHint": "Hold to make it the cover",
+      "add": "Add",
+      "count": "{{n}} of {{max}}",
+      "menuTitle": "Photo {{n}}",
+      "makeCover": "Make it the cover",
+      "moveEarlier": "Move earlier",
+      "moveLater": "Move later"
+    },
+    "basics": {
+      "title": "What are you listing?",
+      "deal": "Deal",
+      "type": "Type",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Modern 2-bedroom apartment",
+      "description": "Description",
+      "descriptionPlaceholder": "What makes it good? Water, light, security, how far from the road…"
+    },
+    "location": {
+      "title": "Where is it?",
+      "town": "Town",
+      "neighbourhood": "Neighbourhood",
+      "choose": "Choose",
+      "townPlaceholder": "Type a town",
+      "neighbourhoodPlaceholder": "Type a neighbourhood",
+      "landmark": "Landmark or directions",
+      "landmarkPlaceholder": "Behind Total Molyko, blue gate",
+      "pin": "Pin the gate",
+      "drag": "Drag the map",
+      "approximate": "Show approximate area only",
+      "approximateHint": "Share the exact gate in chat."
+    },
+    "details": {
+      "title": "Price and details",
+      "priceLabel": {
+        "rent": "Monthly rent",
+        "sale": "Price",
+        "lease": "Lease price"
+      },
+      "similar": "Similar {{kind}} in {{area}}: {{min}} – {{max}}",
+      "similarBeds": {
+        "one": "1-bedrooms",
+        "other": "{{count}}-bedrooms"
+      },
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "floorArea": "Floor area",
+      "plotSize": "Plot size",
+      "less": "{{label}}: fewer",
+      "more": "{{label}}: more",
+      "included": "What's included",
+      "other": "Other",
+      "otherTitle": "Something else included",
+      "otherPlaceholder": "Generator, borehole, balcony…",
+      "add": "Add"
+    },
+    "review": {
+      "title": "How tenants will see it",
+      "previewLabel": "Preview of your listing",
+      "photos": "Photos",
+      "photosValue": {
+        "one": "1 photo · cover set",
+        "other": "{{count}} photos · cover set"
+      },
+      "location": "Location",
+      "approximate": "approximate area shown",
+      "exact": "exact pin shown",
+      "contact": "Tenants contact you on",
+      "whatsapp": "WhatsApp",
+      "noPhone": "Add your WhatsApp number",
+      "edit": "Edit",
+      "publish": "Publish listing",
+      "saveChanges": "Save changes",
+      "tryAgain": "Try again",
+      "waiting": "Waiting for connection…",
+      "failed": "Your listing didn't go up — a photo or the save failed. Tap Try again. Nothing is lost: it's still on this phone."
+    },
+    "offline": {
+      "title": "You're offline",
+      "body": "Your listing is saved on this phone. We'll publish it as soon as you're back online."
+    },
+    "published": {
+      "title": "Your sign is up.",
+      "updatedTitle": "Changes are live.",
+      "body": "\"{{title}}\" is live in {{area}}. Tenants will message you on WhatsApp.",
+      "bodyNoArea": "\"{{title}}\" is live. Tenants will message you on WhatsApp.",
+      "seenFaster": "Get it seen faster",
+      "status": "Share to WhatsApp status",
+      "statusSub": "Price and link, ready to post",
+      "copyLink": "Copy link",
+      "copyLinkSub": "Paste it in groups and chats",
+      "shareText": "{{title}} in {{area}} — {{price}}. See it on Fakaba: {{link}}",
+      "view": "View listing",
+      "mine": "My listings"
+    }
+  }
+}

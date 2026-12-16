@@ -1,0 +1,149 @@
+{
+  "listingForm": {
+    "back": "Retour",
+    "saveDraft": "Enregistrer",
+    "continue": "Continuer",
+    "saveError": "Impossible d'enregistrer le brouillon sur ce téléphone. Réessayez.",
+    "use": "Utiliser",
+    "close": {
+      "title": "Quitter cette annonce ?",
+      "body": "Enregistrez-la en brouillon pour la finir plus tard, ou abandonnez vos modifications.",
+      "keep": "Continuer",
+      "discard": "Abandonner",
+      "save": "Enregistrer le brouillon"
+    },
+    "missing": {
+      "title": "Impossible d'ouvrir cette annonce",
+      "body": "Elle a peut-être été supprimée, ou le brouillon n'est plus sur ce téléphone."
+    },
+    "deal": {
+      "rent": "Louer",
+      "sale": "Vendre",
+      "lease": "Bail"
+    },
+    "category": {
+      "Room": "Chambre",
+      "Apartment": "Appartement",
+      "House": "Maison",
+      "Commercial": "Boutique / bureau",
+      "Land": "Terrain"
+    },
+    "categoryPlural": {
+      "Room": "chambres",
+      "Apartment": "appartements",
+      "House": "maisons",
+      "Commercial": "boutiques et bureaux",
+      "Land": "terrains"
+    },
+    "feature": {
+      "water": "Eau permanente",
+      "security": "Gardiennage 24h/24",
+      "fenced": "Clôturé",
+      "parking": "Parking",
+      "furnished": "Meublé",
+      "meter": "Compteur prépayé"
+    },
+    "photos": {
+      "title": "Montrez le lieu",
+      "lead": "Jusqu'à 10 photos. La première sert de couverture — maintenez une photo pour la mettre en couverture.",
+      "tip": "Photographiez de jour. Montrez la cour, le point d'eau et la route.",
+      "cover": "Couverture",
+      "coverLabel": "Photo de couverture",
+      "remove": "Retirer la photo",
+      "photoLabel": "Photo {{n}}",
+      "holdHint": "Maintenez pour la mettre en couverture",
+      "add": "Ajouter",
+      "count": "{{n}} sur {{max}}",
+      "menuTitle": "Photo {{n}}",
+      "makeCover": "Mettre en couverture",
+      "moveEarlier": "Déplacer avant",
+      "moveLater": "Déplacer après"
+    },
+    "basics": {
+      "title": "Que proposez-vous ?",
+      "deal": "Transaction",
+      "type": "Type",
+      "titleLabel": "Titre",
+      "titlePlaceholder": "Appartement moderne de 2 chambres",
+      "description": "Description",
+      "descriptionPlaceholder": "Qu'est-ce qui le rend bien ? Eau, lumière, sécurité, distance de la route…"
+    },
+    "location": {
+      "title": "Où est-ce ?",
+      "town": "Ville",
+      "neighbourhood": "Quartier",
+      "choose": "Choisir",
+      "townPlaceholder": "Saisissez une ville",
+      "neighbourhoodPlaceholder": "Saisissez un quartier",
+      "landmark": "Repère ou indications",
+      "landmarkPlaceholder": "Derrière Total Molyko, portail bleu",
+      "pin": "Placez le portail",
+      "drag": "Déplacez la carte",
+      "approximate": "Afficher seulement la zone",
+      "approximateHint": "Donnez le portail exact en discussion."
+    },
+    "details": {
+      "title": "Prix et détails",
+      "priceLabel": {
+        "rent": "Loyer mensuel",
+        "sale": "Prix",
+        "lease": "Prix du bail"
+      },
+      "similar": "{{kind}} similaires à {{area}} : {{min}} – {{max}}",
+      "similarBeds": {
+        "one": "1 chambre",
+        "other": "{{count}} chambres"
+      },
+      "bedrooms": "Chambres",
+      "bathrooms": "Salles de bain",
+      "floorArea": "Surface",
+      "plotSize": "Superficie",
+      "less": "{{label}} : moins",
+      "more": "{{label}} : plus",
+      "included": "Ce qui est inclus",
+      "other": "Autre",
+      "otherTitle": "Autre chose d'inclus",
+      "otherPlaceholder": "Groupe électrogène, forage, balcon…",
+      "add": "Ajouter"
+    },
+    "review": {
+      "title": "Ce que verront les locataires",
+      "previewLabel": "Aperçu de votre annonce",
+      "photos": "Photos",
+      "photosValue": {
+        "one": "1 photo · couverture choisie",
+        "other": "{{count}} photos · couverture choisie"
+      },
+      "location": "Emplacement",
+      "approximate": "zone approximative affichée",
+      "exact": "emplacement exact affiché",
+      "contact": "Les locataires vous contactent sur",
+      "whatsapp": "WhatsApp",
+      "noPhone": "Ajoutez votre numéro WhatsApp",
+      "edit": "Modifier",
+      "publish": "Publier l'annonce",
+      "saveChanges": "Enregistrer",
+      "tryAgain": "Réessayer",
+      "waiting": "En attente de connexion…",
+      "failed": "Votre annonce n'a pas été publiée — une photo ou l'enregistrement a échoué. Touchez Réessayer. Rien n'est perdu : elle reste sur ce téléphone."
+    },
+    "offline": {
+      "title": "Vous êtes hors ligne",
+      "body": "Votre annonce est enregistrée sur ce téléphone. Nous la publierons dès que vous serez de nouveau en ligne."
+    },
+    "published": {
+      "title": "Votre panneau est posé.",
+      "updatedTitle": "Modifications en ligne.",
+      "body": "« {{title}} » est en ligne à {{area}}. Les locataires vous écriront sur WhatsApp.",
+      "bodyNoArea": "« {{title}} » est en ligne. Les locataires vous écriront sur WhatsApp.",
+      "seenFaster": "Faites-la voir plus vite",
+      "status": "Partager en statut WhatsApp",
+      "statusSub": "Prix et lien, prêts à publier",
+      "copyLink": "Copier le lien",
+      "copyLinkSub": "À coller dans les groupes et discussions",
+      "shareText": "{{title}} à {{area}} — {{price}}. À voir sur Fakaba : {{link}}",
+      "view": "Voir l'annonce",
+      "mine": "Mes annonces"
+    }
+  }
+}

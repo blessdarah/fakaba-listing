@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, type Href } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
@@ -76,7 +76,12 @@ export default function AgentProfile() {
     toDate(ts)?.toLocaleDateString(locale, { month: "long", year: "numeric" }) ?? "";
 
   const stats = [
-    { value: String(listings.length), label: t("agents.stats.listings", { count: listings.length }), onPress: listings.length ? goListings : undefined },
+    {
+      value: String(listings.length),
+      label: t("agents.stats.listings", { count: listings.length }),
+      // Your view: the count opens My listings, where you manage them.
+      onPress: isMe ? () => router.push("/my-listings" as Href) : listings.length ? goListings : undefined,
+    },
     {
       value: summary.average != null ? summary.average.toFixed(1) : "—",
       label: t("agents.stats.reviews", { count: summary.count }),
